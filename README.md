@@ -1,66 +1,73 @@
-## Foundry
+# Minimal Account Abstraction
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+# Table Of Content
 
-Foundry consists of:
+- [Minimal Account Abstraction](#minimal-account-abstraction)
+- [Table Of Content](#table-of-content)
+- [Introduction](#introduction)
+- [About](#about)
+- [What to Expect In This Repo](#what-to-expect-in-this-repo)
+- [How To Clone The Repo](#how-to-clone-the-repo)
+  - [Installation](#installation)
+  - [Quickstart](#quickstart)
+    - [Vanilla Foundry](#vanilla-foundry)
+      - [Deploy - Arbitrum](#deploy---arbitrum)
+      - [User operation - Arbitrum](#user-operation---arbitrum)
+    - [zkSync Foundry](#zksync-foundry)
+- [Socials](#socials)
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+# Introduction
 
-## Documentation
+Account Abstraction(AA) is a concept which allows the execution of transactions with out the use of EOAs, or better still, it’s a concept that allows the use of other things to execute/ sign a transaction with the use of smart contracts. We can go wild with our ideas so far it’s codeable. In this repo, we looked at AA on Ethereum and ZkSync era, creating minimal projects on this concept.
 
-https://book.getfoundry.sh/
+# About
 
-## Usage
+Account abstraction is a blockchain technology that allows users interact with the blockchain using smart contracts as their accounts , instead of the traditional external owned accounts (EOA's) controlled by private keys. This approach aims to improve user experience, enhance security, and introduce more flexibility in how users manage their blockchain accounts. 
 
-### Build
+# What to Expect In This Repo
 
-```shell
-$ forge build
+As it was subtly mentioned in the intro- A Minimal Account Abstraction project on Ethereum and ZkSync era.
+The minimal AA on Ethereum makes use of an Entry point and alt meme pool, while it is native to ZkSync era (directly from our desired signer, coded in a smart contract to the blockchain).
+
+# How To Clone The Repo
+
+## Installation
+
+```bash
+git clone https://github.com/PatrickAlphaC/minimal-account-abstraction
+cd minimal-account-abstraction
+make
 ```
 
-### Test
+## Quickstart 
 
-```shell
-$ forge test
+### Vanilla Foundry
+
+```bash
+foundryup
+make test
 ```
 
-### Format
+#### Deploy - Arbitrum
 
-```shell
-$ forge fmt
+```bash
+make deployEth
 ```
 
-### Gas Snapshots
+#### User operation - Arbitrum
 
-```shell
-$ forge snapshot
+```bash
+make sendUserOp
 ```
 
-### Anvil
+### zkSync Foundry
 
-```shell
-$ anvil
+```bash
+foundryup-zksync
+make zkbuild
+make zktest
 ```
 
-### Deploy
+# Socials
+Follow me on X ![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/mibunna)
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
